@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Greenden Plants</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+</head>
+
+<body class="bg-gray-50">
+
+<!-- NAVBAR -->
+
+<nav class="bg-white shadow sticky top-0">
+
+<div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+
+<h1 class="text-2xl font-bold text-green-700">🌿 Greenden</h1>
+
+<div class="flex items-center space-x-6">
+
+<a href="#" class="font-semibold text-green-700">Products</a>
+
+<div>
+🛒 <span id="cartCount" class="font-bold">0</span>
+</div>
+
+</div>
+
+</div>
+
+</nav>
+
+<!-- HEADER -->
+
+<section class="text-center py-12">
+
+<h2 class="text-4xl font-bold text-gray-800">
+Premium Indoor Plants
+</h2>
+
+<p class="text-gray-500">
+Beautiful plants for your home
+</p>
+
+</section>
+
+<!-- SEARCH + FILTER -->
+
+<section class="max-w-6xl mx-auto px-6 mb-10 flex flex-col md:flex-row gap-4">
+
+<input
+id="search"
+type="text"
+placeholder="Search plants..."
+class="border p-3 rounded-lg w-full"
+onkeyup="searchPlants()"
+/>
+
+<select
+id="filter"
+class="border p-3 rounded-lg"
+onchange="filterPlants()"
+>
+
+<option value="all">All Plants</option>
+<option value="air">Air Purifying</option>
+<option value="succulent">Succulent</option>
+<option value="flower">Flowering</option>
+
+</select>
+
+</section>
+
+<!-- PRODUCTS -->
+
+<section class="max-w-6xl mx-auto px-6 pb-16">
+
+<div id="products" class="grid md:grid-cols-3 gap-10"></div>
+
+</section>
+
+<script>
+
+let cart = 0
+
+const plants = [
+
+{
+name:"Snake Plant",
+category:"air",
+price:18,
+image:"https://media.istockphoto.com/id/1439949379/photo/plant-indoor-in-front-of-window-taking-light.jpg?s=612x612&w=0&k=20&c=m6lvg-LYqMaASZRZZObgV7J0CaOyULGFVbXksFcRYow="
+},
+
+{
+name:"Aloe Vera",
+category:"succulent",
+price:12,
+image:"https://media.istockphoto.com/id/480641445/photo/aloe-vera.jpg?s=612x612&w=0&k=20&c=oXutKU-MDhW_WGumPQTCSR0yKcgnr_WOcZ_5m89kxS8="
+},
+
+{
+name:"Peace Lily",
+category:"flower",
+price:20,
+image:"https://media.istockphoto.com/id/1272284700/photo/peace-lily-spathiphyllum-spp-houseplant-growing-in-clay-pot-on-bathroom-windowsill.jpg?s=612x612&w=0&k=20&c=u9EUhM1mMG5bmMq9kZk-JRujpd-ZPHiy27KixFNTOpQ="
+},
+
+{
+name:"Rubber Plant",
+category:"air",
+price:22,
+image:"https://media.istockphoto.com/id/1294242954/photo/sunshine-on-the-potted-ficus-elastica-interior-ornamental-plant-rubber-fig.jpg?s=612x612&w=0&k=20&c=pAX60bM7KN0ziwxxLcUaEBpxxkG5f_OBk3v-F0UFV6Q="
+},
+
+{
+name:"Orchid",
+category:"flower",
+price:25,
+image:"https://media.istockphoto.com/id/970806752/photo/a-florist-girl-pours-an-orchid-from-a-watering-can.jpg?s=612x612&w=0&k=20&c=W2gknEWriIApgh7L9FUIecxMjuJ1vlib1-175w-NOJw="
+}
+
+]
+
+const container = document.getElementById("products")
+
+function renderProducts(list){
+
+container.innerHTML=""
+
+list.forEach(p=>{
+
+container.innerHTML += `
+
+<div class="bg-white rounded-xl shadow hover:shadow-xl transition p-4">
+
+<img src="${p.image}"
+class="h-48 w-full object-cover rounded-lg mb-3">
+
+<h3 class="font-bold text-lg">${p.name}</h3>
+
+<p class="text-green-700 font-semibold">$${p.price}</p>
+
+<div class="text-yellow-400 mb-2">
+⭐⭐⭐⭐☆
+</div>
+
+<button
+onclick="addToCart()"
+class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700 w-full">
+
+Add to Cart
+
+</button>
+
+</div>
+
+`
+
+})
+
+}
+
+renderProducts(plants)
+
+function addToCart(){
+
+cart++
+
+document.getElementById("cartCount").innerText = cart
+
+}
+
+function searchPlants(){
+
+let input = document
+.getElementById("search")
+.value
+.toLowerCase()
+
+let filtered = plants.filter(p =>
+p.name.toLowerCase().includes(input)
+)
+
+renderProducts(filtered)
+
+}
+
+function filterPlants(){
+
+let type = document.getElementById("filter").value
+
+if(type=="all"){
+
+renderProducts(plants)
+
+}
+else{
+
+let filtered = plants.filter(p =>
+p.category==type
+)
+
+renderProducts(filtered)
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
